@@ -1,0 +1,17 @@
+{
+  "heroTitle": "LEATHERWORK",
+  "heroSubtitle": "Leather. Tradition. Handmade.",
+  "heroImage": "assets/hero.jpg",
+  "aboutText": "I am Andrey, a third‑generation leatherworker. I craft goods using traditional techniques for today’s people.",
+  "contacts": {
+    "whatsapp": "#",
+    "telegram": "#",
+    "email": "you@domain.com"
+  },
+  "privacyHTML": "<h2>Privacy Policy</h2><p>...</p>",
+  "termsHTML": "<h2>Terms of Service</h2><p>...</p>",
+  "analytics": {
+    "yandexMetrikaId": "",
+    "googleTag": ""
+  }
+}

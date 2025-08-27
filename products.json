@@ -1,0 +1,81 @@
+{
+  "items": [
+    {
+      "published": true,
+      "inStock": true,
+      "isNew": true,
+      "id": "wallet-classic",
+      "sku": "WL-001",
+      "category": "Кошельки",
+      "labels": [
+        "NEW"
+      ],
+      "title": "Кошелек Classic",
+      "price": 5000,
+      "discountPercent": 0,
+      "weightGr": 300,
+      "image": "assets/wallet.png",
+      "gallery": [
+        "assets/wallet.png",
+        "assets/wallet-2.png"
+      ],
+      "short": "Компактный кошелек из телячьей кожи.",
+      "description": "Ручная прошивка седельным швом, карманы для карт и отделение для купюр.",
+      "features": [
+        "Натуральная кожа",
+        "Седельный шов",
+        "Гарантия 12 мес"
+      ]
+    },
+    {
+      "published": true,
+      "inStock": true,
+      "id": "belt-brass",
+      "sku": "BL-010",
+      "category": "Ремни",
+      "labels": [
+        "HIT"
+      ],
+      "title": "Ремень Brass",
+      "price": 10000,
+      "discountPercent": 10,
+      "weightGr": 450,
+      "image": "assets/belt.png",
+      "gallery": [
+        "assets/belt.png"
+      ],
+      "short": "Широкий ремень с латунной пряжкой.",
+      "description": "Толстая растишка 4 мм, обработка урезов вручную.",
+      "features": [
+        "Толщина 4 мм",
+        "Латунная пряжка",
+        "Гравировка по запросу"
+      ]
+    },
+    {
+      "published": true,
+      "inStock": false,
+      "id": "passport-cover",
+      "sku": "PC-021",
+      "category": "Обложки",
+      "labels": [
+        "SALE"
+      ],
+      "title": "Обложка для паспорта",
+      "price": 4000,
+      "discountPercent": 15,
+      "weightGr": 180,
+      "image": "assets/passport.png",
+      "gallery": [
+        "assets/passport.png"
+      ],
+      "short": "Классическая обложка.",
+      "description": "Плотная кожа, аккуратные кромки.",
+      "features": [
+        "Тонкая посадка",
+        "Ровные кромки",
+        "Инициалы"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "assets/uploads"
+public_folder: "/assets/uploads"
+locale: "ru"
+
+collections:
+  - name: "site"
+    label: "Тексты и настройки"
+    files:
+      - file: "site.json"
+        label: "Сайт (RU)"
+        name: "site"
+        format: "json"
+        fields:
+          - { label: "Заголовок (Hero)", name: "heroTitle", widget: "string" }
+          - { label: "Подзаголовок (Hero)", name: "heroSubtitle", widget: "string" }
+          - { label: "Фон Hero (картинка)", name: "heroImage", widget: "image" }
+          - { label: "Текст 'О мастере'", name: "aboutText", widget: "text" }
+          - label: "Контакты"
+            name: "contacts"
+            widget: "object"
+            fields:
+              - { label: "WhatsApp URL", name: "whatsapp", widget: "string", required: false }
+              - { label: "Telegram URL", name: "telegram", widget: "string", required: false }
+              - { label: "Email", name: "email", widget: "string", required: false }
+          - { label: "Политика (HTML)", name: "privacyHTML", widget: "text" }
+          - { label: "Условия (HTML)", name: "termsHTML", widget: "text" }
+          - label: "Аналитика"
+            name: "analytics"
+            widget: "object"
+            fields:
+              - { label: "Yandex.Metrika ID", name: "yandexMetrikaId", widget: "string", required: false }
+              - { label: "Google Tag (G-XXXX)", name: "googleTag", widget: "string", required: false }
+
+  - name: "catalog"
+    label: "Каталог"
+    files:
+      - file: "products.json"
+        label: "Товары"
+        name: "products"
+        format: "json"
+        fields:
+          - label: "Список товаров"
+            name: "items"
+            widget: "list"
+            fields:
+              - { label: "Публиковать", name: "published", widget: "boolean", default: true }
+              - { label: "В наличии", name: "inStock", widget: "boolean", default: true }
+              - { label: "ID", name: "id", widget: "string" }
+              - { label: "Артикул (SKU)", name: "sku", widget: "string", required: false }
+              - { label: "Категория", name: "category", widget: "string", required: false }
+              - label: "Метки"
+                name: "labels"
+                widget: "list"
+                field: { label: "Метка", name: "label", widget: "string" }
+              - { label: "Цена (руб.)", name: "price", widget: "number", value_type: "int", min: 0, step: 1 }
+              - { label: "Скидка, %", name: "discountPercent", widget: "number", value_type:"int", min:0, max:90, step:1, required:false }
+              - { label: "Вес, г", name: "weightGr", widget: "number", value_type:"int", min:0, step:10, required:false }
+              - { label: "Обложка (основная картинка)", name: "image", widget: "image" }
+              - label: "Галерея (доп. фото)"
+                name: "gallery"
+                widget: "list"
+                field: { label: "Картинка", name: "image", widget: "image" }
+              - { label: "Кратко", name: "short", widget: "text", required: false }
+              - { label: "Описание", name: "description", widget: "text", required: false }
+              - label: "Особенности"
+                name: "features"
+                widget: "list"
+                field: { label: "Пункт", name: "feature", widget: "string" }
+
+  - name: "reviews"
+    label: "Отзывы"
+    files:
+      - file: "reviews.json"
+        label: "Список отзывов"
+        name: "reviews_list"
+        format: "json"
+        fields:
+          - label: "Отзывы"
+            name: "items"
+            widget: "list"
+            fields:
+              - { label: "ID", name: "id", widget: "string" }
+              - { label: "Имя", name: "name", widget: "string" }
+              - { label: "Оценка (1-5)", name: "rating", widget: "number", value_type:"int", min:1, max:5 }
+              - { label: "Текст", name: "text", widget: "text" }
+              - { label: "Дата", name: "date", widget: "datetime", format: "YYYY-MM-DD" }
+
+  - name: "portfolio"
+    label: "Портфолио"
+    files:
+      - file: "portfolio.json"
+        label: "Работы"
+        name: "portfolio_list"
+        format: "json"
+        fields:
+          - label: "Работы"
+            name: "items"
+            widget: "list"
+            fields:
+              - { label: "ID", name: "id", widget: "string" }
+              - { label: "Заголовок", name: "title", widget: "string" }
+              - { label: "Картинка", name: "image", widget: "image" }
+
+  - name: "translations"
+    label: "Переводы (EN)"
+    files:
+      - file: "site_en.json"
+        label: "Site EN"
+        name: "site_en"
+        format: "json"
+        fields:
+          - { label: "Hero title", name: "heroTitle", widget: "string" }
+          - { label: "Hero subtitle", name: "heroSubtitle", widget: "string" }
+          - { label: "Hero image", name: "heroImage", widget: "image" }
+          - { label: "About text", name: "aboutText", widget: "text" }

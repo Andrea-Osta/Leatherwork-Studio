@@ -1,0 +1,14 @@
+{
+  "items": [
+    {
+      "id": "p1",
+      "title": "Кошелек на заказ",
+      "image": "assets/wallet.png"
+    },
+    {
+      "id": "p2",
+      "title": "Ремень с гравировкой",
+      "image": "assets/belt.png"
+    }
+  ]
+}

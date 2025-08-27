@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Админка — Leatherwork</title>
+    <style>body{font-family:system-ui;padding:16px}</style>
+  </head>
+  <body>
+    <h1>Leatherwork — админка</h1>
+    <!-- Netlify Identity widget -->
+    <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+
+    <!-- Previews for products & site -->
+    <style>
+      .preview-card{font-family:system-ui,Segoe UI,Roboto,Arial,sans-serif;max-width:320px;border:1px solid #ddd;border-radius:12px;padding:12px}
+      .preview-card img{width:100%;border-radius:10px;margin-bottom:8px;object-fit:cover}
+      .preview-price{font-weight:700;margin:6px 0 8px}
+      .preview-muted{color:#666;font-size:12px}
+      .site-preview{max-width:680px;border:1px solid #ddd;border-radius:12px;overflow:hidden;margin-top:16px}
+      .site-hero{padding:40px 16px;color:#fff;background:#4a2c1a;background-size:cover;background-position:center}
+      .site-hero h1{margin:0;font-size:28px}
+      .site-hero p{margin:6px 0 0;opacity:.9}
+      .site-body{padding:16px}
+    </style>
+
+    <!-- Decap CMS -->
+    <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+    <script>
+      const ProductPreview = ({ entry }) => {
+        const data = entry.getIn(['data']).toJS();
+        const item = (data.items && data.items[0]) || data;
+        const img = (item.gallery && item.gallery[0]) || item.image || '';
+        const price = Math.round((item.price||0) * (1 - (item.discountPercent||0)/100));
+        const title = item.title || 'Название';
+        const short = item.short || '';
+        return h('div', { className: 'preview-card' },
+          img ? h('img', { src: img, alt: title }) : null,
+          h('h3', {}, title),
+          h('p', { className: 'preview-price' }, new Intl.NumberFormat('ru-RU').format(price) + ' р.'),
+          h('p', { className: 'preview-muted' }, short)
+        );
+      };
+      const SitePreview = ({ entry }) => {
+        const s = entry.getIn(['data']).toJS();
+        const bg = s.heroImage || '';
+        return h('div', { className:'site-preview' },
+          h('div', { className:'site-hero', style: { backgroundImage: bg?`url(${bg})`:undefined } },
+            h('h1', {}, s.heroTitle || 'LEATHERWORK'),
+            h('p', {}, s.heroSubtitle || 'Кожа. Традиции. Ручная работа')
+          ),
+          h('div', { className:'site-body' },
+            h('p', {}, (s.aboutText||'').slice(0,160) + '...')
+          )
+        );
+      };
+      if (window.CMS) {
+        CMS.registerPreviewTemplate('products', ProductPreview);
+        CMS.registerPreviewTemplate('site', SitePreview);
+      }
+    </script>
+  </body>
+</html>

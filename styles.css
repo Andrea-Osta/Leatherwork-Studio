@@ -1,0 +1,19 @@
+
+:root{--bg:#f8f5ef;--ink:#2b2b2b;--muted:#595959;--card:#fff;--border:#ddd;--accent:#4a2c1a}
+[data-theme="dark"]{--bg:#151311;--ink:#ece7df;--muted:#b7b0a8;--card:#1d1a17;--border:#3a322c;--accent:#b7825c}
+*{box-sizing:border-box}html,body{margin:0}body{font-family:Georgia,serif;background:var(--bg);color:var(--ink);line-height:1.6}
+.container{max-width:1100px;margin:0 auto;padding:0 20px}
+header.hero{color:#fff;text-align:center;padding:120px 20px;position:relative;isolation:isolate;background-size:cover;background-position:center}
+header.hero::after{content:'';position:absolute;inset:0;background:rgba(0,0,0,.35);z-index:-1}
+h1,h2,h3{margin:0 0 10px}h2{font-size:clamp(22px,3vw,34px)}.hero h1{font-size:clamp(36px,6vw,64px);letter-spacing:.06em}
+.hero p{font-size:clamp(16px,2.5vw,22px);opacity:.95}.btn,.cta{display:inline-block;padding:10px 18px;border-radius:8px;background:var(--accent);color:#fff;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.25);border:0;cursor:pointer}
+section{padding:40px 0}.grid{display:grid;gap:22px}.grid.products{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.05)}
+.card img{max-width:100%;border-radius:12px;margin-bottom:12px;display:block}.price{font-weight:bold;margin:6px 0 12px}
+footer{background:#2b2b2b;color:#fff;text-align:center;padding:22px}.theme-toggle{position:fixed;right:16px;bottom:16px;z-index:10;background:var(--card);border:1px solid var(--border);border-radius:999px;padding:8px 14px;cursor:pointer;color:var(--ink)}
+small.muted{color:var(--muted)}.gallery{display:grid;gap:10px;grid-template-columns:1fr}.thumbs{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.thumbs img{width:80px;height:80px;object-fit:cover;border:1px solid var(--border);border-radius:8px;cursor:pointer;opacity:.8}.thumbs img.active{outline:2px solid var(--accent);opacity:1}
+.form fieldset{border:none;padding:0;margin:0 0 12px}.form label{display:block;margin-bottom:6px}.form input,.form textarea,.form select{width:100%;padding:10px;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--ink)}
+.form textarea{min-height:120px;resize:vertical}
+.badges{display:flex;gap:6px;justify-content:center;margin-bottom:8px}
+.badges span{background:#eee;border-radius:999px;padding:4px 10px;font-size:12px}

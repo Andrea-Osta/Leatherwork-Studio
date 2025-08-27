@@ -1,0 +1,2 @@
+/p/:id  /product.html?id=:id  200
+/sitemap.xml  /.netlify/functions/sitemap  200

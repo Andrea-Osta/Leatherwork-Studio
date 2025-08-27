@@ -1,0 +1,17 @@
+{
+  "heroTitle": "LEATHERWORK",
+  "heroSubtitle": "Кожа. Традиции. Ручная работа",
+  "heroImage": "assets/hero.jpg",
+  "aboutText": "Меня зовут Андрей, я кожевник в третьем поколении. Работаю с натуральной кожей, сохраняя традиции и создавая современные вещи.",
+  "contacts": {
+    "whatsapp": "#",
+    "telegram": "#",
+    "email": "you@domain.com"
+  },
+  "privacyHTML": "<h2>Политика конфиденциальности</h2><p>Здесь текст политики...</p>",
+  "termsHTML": "<h2>Условия использования</h2><p>Здесь текст условий...</p>",
+  "analytics": {
+    "yandexMetrikaId": "",
+    "googleTag": ""
+  }
+}

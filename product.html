@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Leatherwork — изделие</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <button id="themeToggle" class="theme-toggle">Тёмная тема</button>
+
+  <header class="hero" style="padding:64px 20px">
+    <h1>Изделие</h1>
+    <p>Подробности и заказ</p>
+  </header>
+
+  <section id="product">
+    <div id="productHolder"></div>
+  </section>
+
+  <section id="pay-ship">
+    <div class="container">
+      <h2>Оплата и доставка</h2>
+      <div class="grid" style="grid-template-columns:1fr 1fr;gap:20px">
+        <div>
+          <h3>Оплата</h3>
+          <div id="payButtons">
+            <button class="btn" type="button" data-pay="stripe">Оплатить (Stripe)</button>
+            <button class="btn" type="button" data-pay="yookassa">Оплатить (ЮKassa)</button>
+            <button class="btn" type="button" data-pay="cp">Оплатить (CloudPayments)</button>
+          </div>
+          <small class="muted">Кнопки видны только если настроены ключи.</small>
+        </div>
+        <div>
+          <h3>Доставка</h3>
+          <form id="shipForm" class="form">
+            <fieldset><label>Город</label><input name="city" required></fieldset>
+            <fieldset><label>Индекс</label><input name="zip" required></fieldset>
+            <fieldset><label>Вес, г</label><input name="weight" type="number" min="10" step="10" value="300"></fieldset>
+            <button class="btn" type="submit">Рассчитать</button>
+            <div id="shipStatus" style="margin-top:10px"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p><a href="index.html" style="color:#fff;text-decoration:underline">← Назад к каталогу</a></p>
+  </footer>
+
+  <script>
+    window.FORMSPREE_ENDPOINT = window.FORMSPREE_ENDPOINT || "";
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>

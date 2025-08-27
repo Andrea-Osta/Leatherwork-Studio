@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Leatherwork — кожа и традиции</title>
+  <meta property="og:title" content="Leatherwork — кожа и традиции">
+  <meta property="og:image" content="/og-image.jpg">
+  <link rel="icon" href="/og-image.jpg">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <button id="themeToggle" class="theme-toggle">Тёмная тема</button>
+  <header class="hero">
+    <h1 id="heroTitle">LEATHERWORK</h1>
+    <p id="heroSubtitle">Кожа. Традиции. Ручная работа</p>
+    <a class="cta" href="#products">Смотреть изделия</a>
+  </header>
+
+  <section id="about">
+    <div class="container">
+      <h2>О мастере</h2>
+      <p id="aboutText"></p>
+    </div>
+  </section>
+
+  <section id="controls">
+    <div class="container" style="display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))">
+      <input id="searchInput" placeholder="Поиск по названию…">
+      <select id="categoryFilter"><option value="">Все категории</option></select>
+      <select id="stockFilter"><option value="">Все</option><option value="in">В наличии</option><option value="out">Нет в наличии</option></select>
+      <select id="sortSelect"><option value="new">Сначала новые</option><option value="priceAsc">Цена ↑</option><option value="priceDesc">Цена ↓</option></select>
+      <input id="priceMin" type="number" min="0" placeholder="Цена от, ₽">
+      <input id="priceMax" type="number" min="0" placeholder="Цена до, ₽">
+      <button id="applyFilters" class="btn" type="button">Применить</button>
+      <button id="toggleLang" class="btn" type="button">RU / EN</button>
+    </div>
+  </section>
+
+  <section id="products">
+    <div class="container">
+      <h2>Изделия</h2>
+      <div id="productsGrid" class="grid products"></div>
+    </div>
+  </section>
+
+  <section id="portfolio">
+    <div class="container">
+      <h2>Портфолио</h2>
+      <div id="portfolioGrid" class="grid products"></div>
+    </div>
+  </section>
+
+  <section id="reviews">
+    <div class="container">
+      <h2>Отзывы</h2>
+      <div id="reviewsList" class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))"></div>
+    </div>
+  </section>
+
+  <section id="subscribe">
+    <div class="container">
+      <h2>Подписка на новости</h2>
+      <form id="subscribeForm" class="form" style="max-width:520px">
+        <fieldset><label>Email</label><input type="email" name="email" required></fieldset>
+        <input type="text" name="website" style="display:none" tabindex="-1" autocomplete="off">
+        <button class="btn" type="submit">Подписаться</button>
+        <div id="subStatus" style="margin-top:10px"></div>
+      </form>
+    </div>
+  </section>
+
+  <section id="contacts">
+    <div class="container">
+      <h2>Контакты</h2>
+      <p id="contactsLinks"><a href="#">WhatsApp</a> · <a href="#">Telegram</a> · <a href="mailto:you@domain.com">you@domain.com</a></p>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 Leatherwork · <a href="/privacy.html" style="color:#fff;text-decoration:underline">Политика</a> · <a href="/terms.html" style="color:#fff;text-decoration:underline">Условия</a></p>
+  </footer>
+
+  <script>
+    window.FORMSPREE_ENDPOINT = window.FORMSPREE_ENDPOINT || "";
+    window.SUBSCRIBE_ENDPOINT = window.SUBSCRIBE_ENDPOINT || "";
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>
